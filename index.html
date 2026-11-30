@@ -42,36 +42,110 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
+      padding: 0.75rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      gap: 0.5rem;
     }
 
     .brand {
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--primary);
       display: flex;
       align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
       gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .user-info {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      font-size: 0.875rem;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+    }
+
+    .user-email-text {
+      font-weight: 600;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Menu pequeno de atalho no canto superior direito */
+    .shortcut-menu {
+      position: relative;
+    }
+
+    .shortcut-trigger {
+      background: #f8fafc;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 7px;
+    }
+
+    .shortcut-trigger:hover {
+      background: #e2e8f0;
+    }
+
+    .shortcut-dropdown {
+      position: absolute;
+      top: calc(100% + 4px);
+      right: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+      min-width: 175px;
+      padding: 0.3rem;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+    }
+
+    .shortcut-item {
+      background: transparent;
+      color: var(--text);
+      justify-content: flex-start;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      border-radius: 6px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .shortcut-item:hover {
+      background: #f1f5f9;
+    }
+
+    .shortcut-item.active {
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
     }
 
     /* Container */
     .container {
       width: 100%;
-      max-width: 900px;
-      margin: 1.5rem auto;
+      max-width: 960px;
+      margin: 1.25rem auto;
       padding: 0 1rem;
       flex: 1;
     }
@@ -80,14 +154,14 @@
     .card {
       background: var(--card);
       border-radius: 12px;
-      padding: 1.5rem;
+      padding: 1.35rem;
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
       border: 1px solid var(--border);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
 
     h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 1rem;
     }
 
@@ -111,6 +185,7 @@
       font-size: 0.95rem;
       outline: none;
       transition: border-color 0.2s;
+      background: #fff;
     }
 
     input:focus, select:focus {
@@ -119,13 +194,28 @@
 
     .row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 1rem;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
+      .container {
+        margin: 0.85rem auto;
+        padding: 0 0.75rem;
+      }
+
+      .card {
+        padding: 1rem;
+        border-radius: 10px;
+      }
+
       .row {
         grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      .user-email-text {
+        display: none;
       }
     }
 
@@ -134,14 +224,14 @@
       cursor: pointer;
       border: none;
       border-radius: 8px;
-      padding: 0.65rem 1.25rem;
-      font-size: 0.95rem;
+      padding: 0.65rem 1.15rem;
+      font-size: 0.92rem;
       font-weight: 600;
       transition: all 0.2s;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .btn-primary {
@@ -171,15 +261,15 @@
     }
 
     .btn-sm {
-      padding: 0.45rem 0.85rem;
-      font-size: 0.85rem;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.82rem;
     }
 
-    /* Tabs */
+    /* Tabs (Login / Cadastro) */
     .tabs {
       display: flex;
       gap: 0.5rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--border);
       padding-bottom: 0.5rem;
     }
@@ -187,7 +277,8 @@
     .tab-btn {
       background: transparent;
       color: var(--muted);
-      padding: 0.5rem 1rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
     }
 
     .tab-btn.active {
@@ -201,7 +292,12 @@
       gap: 0.5rem;
     }
 
-    #reader {
+    .barcode-wrapper input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    #reader, #catalogReader {
       width: 100%;
       margin-top: 0.75rem;
       border-radius: 8px;
@@ -209,45 +305,59 @@
       display: none;
     }
 
+    .catalog-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+
     /* Filters & Stats */
     .stats-bar {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 540px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
     }
 
     .stat-box {
       background: var(--card);
-      padding: 1rem;
+      padding: 0.9rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       text-align: center;
     }
 
     .stat-num {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 700;
     }
 
     .stat-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
       margin-bottom: 1rem;
     }
 
-    .filters input, .filters select {
-      flex: 1;
-      min-width: 180px;
+    @media (max-width: 700px) {
+      .filters {
+        grid-template-columns: 1fr;
+      }
     }
 
-    /* Product List */
+    /* Product List & Catalog List */
     .product-list {
       display: flex;
       flex-direction: column;
@@ -264,7 +374,7 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
     }
 
     .product-item.expired {
@@ -279,22 +389,43 @@
 
     .prod-title {
       font-weight: 700;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       margin-bottom: 0.25rem;
+      word-break: break-word;
     }
 
     .prod-meta {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.65rem;
+    }
+
+    .users-table-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .users-table-list li {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #f8fafc;
+      font-size: 0.9rem;
     }
 
     .badge {
-      padding: 0.25rem 0.6rem;
+      padding: 0.22rem 0.55rem;
       border-radius: 999px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
@@ -305,7 +436,6 @@
     /* Utilities */
     .hidden { display: none !important; }
     .text-center { text-align: center; }
-    .mt-1 { margin-top: 0.75rem; }
     .alert {
       padding: 0.75rem 1rem;
       border-radius: 8px;
@@ -320,12 +450,12 @@
     #loader {
       position: fixed;
       inset: 0;
-      background: rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.85);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      z-index: 999;
+      z-index: 1500;
       font-weight: 600;
       color: var(--primary);
     }
@@ -335,17 +465,27 @@
 
   <!-- Loader -->
   <div id="loader" class="hidden">
-    <div>Sincronizando com GitHub...</div>
+    <div>Sincronizando dados...</div>
   </div>
 
   <!-- Header -->
   <header>
     <div class="brand">📦 ValidadePro</div>
-    <div class="user-info">
-      <button class="btn-secondary btn-sm" onclick="toggleConfigModal()">⚙️ Config GitHub</button>
-      <div id="loggedUserArea" class="hidden" style="display:flex; align-items:center; gap:0.75rem;">
-        <span id="userEmailDisplay" style="font-weight:600;"></span>
-        <button class="btn-danger" onclick="logout()">Sair</button>
+
+    <div class="header-right">
+      <div id="loggedUserArea" class="user-info hidden">
+        <span id="userEmailDisplay" class="user-email-text"></span>
+        <button type="button" class="btn-danger" onclick="logout()">Sair</button>
+      </div>
+
+      <!-- Menu pequeno de atalho no canto superior direito -->
+      <div class="shortcut-menu" id="shortcutMenuContainer">
+        <button type="button" class="shortcut-trigger" onclick="toggleShortcutMenu(event)">☰ Menu</button>
+        <div id="shortcutDropdown" class="shortcut-dropdown hidden">
+          <button type="button" id="navUsers" class="shortcut-item" onclick="navigateToScreen('users')">Usuários</button>
+          <button type="button" id="navRegisterProduct" class="shortcut-item active" onclick="navigateToScreen('registerProduct')">inicio</button>
+          <button type="button" id="navCatalog" class="shortcut-item" onclick="navigateToScreen('catalog')">Catálogo</button>
+        </div>
       </div>
     </div>
   </header>
@@ -353,43 +493,11 @@
   <div class="container">
     <div id="globalAlert" class="alert"></div>
 
-    <!-- MODAL CONFIGURAÇÃO GITHUB -->
-    <div id="githubConfigCard" class="card hidden">
-      <h2>⚙️ Configuração do Repositório GitHub</h2>
-      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">
-        Os dados de usuários e produtos serão salvos no arquivo <strong>database.json</strong> dentro do seu repositório.
-      </p>
-      <div class="row">
-        <div class="form-group">
-          <label>Usuário / Dono do Repositório</label>
-          <input type="text" id="ghOwner" placeholder="ex: moisescosta" />
-        </div>
-        <div class="form-group">
-          <label>Nome do Repositório</label>
-          <input type="text" id="ghRepo" placeholder="ex: controle-validade" />
-        </div>
-      </div>
-      <div class="row">
-        <div class="form-group">
-          <label>Caminho do Arquivo JSON</label>
-          <input type="text" id="ghPath" value="database.json" />
-        </div>
-        <div class="form-group">
-          <label>GitHub Personal Access Token (PAT)</label>
-          <input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx" />
-        </div>
-      </div>
-      <div style="display:flex; gap:0.5rem;">
-        <button class="btn-primary" onclick="saveGitHubConfig()">Salvar Configuração</button>
-        <button class="btn-secondary" onclick="toggleConfigModal()">Fechar</button>
-      </div>
-    </div>
-
     <!-- TELA DE AUTENTICAÇÃO (LOGIN / CADASTRO) -->
-    <div id="authSection" class="card" style="max-width: 450px; margin: 2rem auto;">
+    <div id="authSection" class="card" style="max-width: 450px; margin: 1.5rem auto;">
       <div class="tabs">
-        <button id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Entrar</button>
-        <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Criar Usuário</button>
+        <button type="button" id="tabLogin" class="tab-btn active" onclick="switchAuthTab('login')">Entrar</button>
+        <button type="button" id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">Criar Usuário</button>
       </div>
 
       <!-- Form Login -->
@@ -416,17 +524,15 @@
           <input type="password" id="regPassword" required placeholder="Crie uma senha" />
         </div>
         <div class="form-group">
-          <label>Token de Acesso (Chave de Segurança)</label>
-          <input type="password" id="regToken" required placeholder="Digite o token de autorização" />
+          <label>Token</label>
+          <input type="password" id="regToken" required placeholder="Cole o token aqui" />
         </div>
         <button type="submit" class="btn-primary">Cadastrar Usuário</button>
       </form>
     </div>
 
-    <!-- PAINEL PRINCIPAL DO SISTEMA -->
-    <div id="appSection" class="hidden">
-      
-      <!-- Resumo de Quantidades -->
+    <!-- TELA 1: CADASTRAR PRODUTO + LISTA DE VALIDADE -->
+    <div id="screenRegisterProduct" class="hidden">
       <div class="stats-bar">
         <div class="stat-box">
           <div class="stat-num" id="statTotal">0</div>
@@ -442,14 +548,13 @@
         </div>
       </div>
 
-      <!-- Cadastro de Produto -->
       <div class="card">
-        <h2>➕ Cadastrar Produto</h2>
+        <h2>➕Fazer Controle de Validade</h2>
         <form id="productForm" onsubmit="handleAddProduct(event)">
           <div class="form-group">
             <label>Código de Barras</label>
             <div class="barcode-wrapper">
-              <input type="text" id="prodBarcode" required placeholder="Escaneie ou digite o código" />
+              <input type="text" id="prodBarcode" required placeholder="Escaneie ou digite o código" oninput="lookupCatalogByBarcode()" />
               <button type="button" class="btn-secondary" onclick="toggleScanner()">📷 Ler Código</button>
             </div>
             <div id="reader"></div>
@@ -458,6 +563,7 @@
           <div class="form-group">
             <label>Nome do Produto</label>
             <input type="text" id="prodName" required placeholder="Ex: Leite Integral 1L" />
+            <div id="catalogStatusHint" class="catalog-hint"></div>
           </div>
 
           <div class="row">
@@ -471,18 +577,16 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-primary">Salvar Produto no GitHub</button>
+          <button type="submit" class="btn-primary">Salvar Produto</button>
         </form>
       </div>
 
-      <!-- Lista de Produtos (Ordenada por data mais próxima) -->
       <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
           <h2 style="margin:0;">📋 Produtos por Ordem de Validade</h2>
-          <button class="btn-secondary btn-sm" onclick="loadDatabase()">🔄 Atualizar</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="loadDatabase()">🔄 Atualizar</button>
         </div>
 
-        <!-- Filtros -->
         <div class="filters">
           <input type="text" id="filterSearch" placeholder="Buscar por nome ou código..." oninput="renderProducts()" />
           <select id="filterStatus" onchange="renderProducts()">
@@ -498,77 +602,144 @@
 
         <div id="productList" class="product-list"></div>
       </div>
+    </div>
 
+    <!-- TELA 2: USUÁRIOS -->
+    <div id="screenUsers" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+          <h2 style="margin:0;">👤 Usuários</h2>
+          <button type="button" class="btn-secondary btn-sm" onclick="navigateToScreen('registerProduct')">← Voltar</button>
+        </div>
+        <ul id="usersScreenList" class="users-table-list"></ul>
+      </div>
+    </div>
+
+    <!-- TELA 3: CATÁLOGO -->
+    <div id="screenCatalog" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem; flex-wrap:wrap;">
+          <h2 style="margin:0;">🏷️ Catálogo</h2>
+          <button type="button" class="btn-secondary btn-sm" onclick="navigateToScreen('registerProduct')">← Voltar</button>
+        </div>
+
+        <form id="catalogProductForm" onsubmit="handleCatalogSave(event)">
+          <div class="form-group">
+            <label>Código de Barras</label>
+            <div class="barcode-wrapper">
+              <input type="text" id="catBarcode" required placeholder="Escaneie ou digite o código" />
+              <button type="button" class="btn-secondary" onclick="toggleCatalogScanner()">📷 Ler Código</button>
+            </div>
+            <div id="catalogReader"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Nome do Produto</label>
+            <input type="text" id="catName" required placeholder="Ex: Arroz Agulhinha 5kg" />
+          </div>
+
+          <button type="submit" class="btn-primary">Salvar no Catálogo</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Itens no Catálogo</h2>
+        <div id="catalogList" class="product-list"></div>
+      </div>
     </div>
   </div>
 
   <script>
     // ==========================================
-    // CONFIGURAÇÕES E ESTADO GLOBAL
+    // CONFIGURAÇÃO FIXA DO REPOSITÓRIO GITHUB
     // ==========================================
-    const ACCESS_TOKEN_REQUIRED = "Freego123@";
+    const GITHUB_CONFIG = {
+      owner: "jirinoeu",
+      repo: "beep-dados",
+      path: "database.json"
+    };
+
     let currentUser = JSON.parse(sessionStorage.getItem("validade_user")) || null;
-    let dbData = { users: [], products: [] };
+    let activeScreen = "registerProduct";
+    let dbData = { users: [], products: [], catalog: [] };
     let currentFileSha = null;
     let html5QrCode = null;
     let isScanning = false;
+    let catalogQrCode = null;
+    let isCatalogScanning = false;
 
-    // Inicialização
     window.addEventListener("DOMContentLoaded", () => {
-      loadGitHubConfigInputs();
-      if (currentUser) {
-        showApp();
-      } else {
-        const cfg = getGitHubConfig();
-        if (!cfg.owner || !cfg.repo || !cfg.token) {
-          document.getElementById("githubConfigCard").classList.remove("hidden");
+      document.addEventListener("click", (e) => {
+        const menuContainer = document.getElementById("shortcutMenuContainer");
+        const dropdown = document.getElementById("shortcutDropdown");
+        if (menuContainer && dropdown && !menuContainer.contains(e.target)) {
+          dropdown.classList.add("hidden");
         }
+      });
+
+      if (currentUser) {
+        registerActiveSession(currentUser.email);
+        showApp();
       }
     });
 
-    // ==========================================
-    // GERENCIAMENTO DE CONFIGURAÇÃO DO GITHUB
-    // ==========================================
-    function getGitHubConfig() {
-      return {
-        owner: localStorage.getItem("gh_owner") || "",
-        repo: localStorage.getItem("gh_repo") || "",
-        path: localStorage.getItem("gh_path") || "database.json",
-        token: localStorage.getItem("gh_token") || ""
-      };
+    function toggleShortcutMenu(e) {
+      e.stopPropagation();
+      document.getElementById("shortcutDropdown").classList.toggle("hidden");
     }
 
-    function loadGitHubConfigInputs() {
-      const cfg = getGitHubConfig();
-      document.getElementById("ghOwner").value = cfg.owner;
-      document.getElementById("ghRepo").value = cfg.repo;
-      document.getElementById("ghPath").value = cfg.path;
-      document.getElementById("ghToken").value = cfg.token;
-    }
+    function navigateToScreen(screen) {
+      document.getElementById("shortcutDropdown").classList.add("hidden");
 
-    function saveGitHubConfig() {
-      const owner = document.getElementById("ghOwner").value.trim();
-      const repo = document.getElementById("ghRepo").value.trim();
-      const path = document.getElementById("ghPath").value.trim() || "database.json";
-      const token = document.getElementById("ghToken").value.trim();
-
-      if (!owner || !repo || !token) {
-        showAlert("Preencha Usuário, Repositório e Token do GitHub.", "error");
+      if (!currentUser) {
+        showAlert("Faça login para acessar esta tela.", "error");
         return;
       }
 
-      localStorage.setItem("gh_owner", owner);
-      localStorage.setItem("gh_repo", repo);
-      localStorage.setItem("gh_path", path);
-      localStorage.setItem("gh_token", token);
+      stopScanner();
+      stopCatalogScanner();
+      activeScreen = screen;
 
-      toggleConfigModal();
-      showAlert("Configuração do GitHub salva com sucesso!", "success");
-      if (currentUser) loadDatabase();
+      document.getElementById("screenRegisterProduct").classList.toggle("hidden", screen !== "registerProduct");
+      document.getElementById("screenUsers").classList.toggle("hidden", screen !== "users");
+      document.getElementById("screenCatalog").classList.toggle("hidden", screen !== "catalog");
+
+      document.getElementById("navUsers").classList.toggle("active", screen === "users");
+      document.getElementById("navRegisterProduct").classList.toggle("active", screen === "registerProduct");
+      document.getElementById("navCatalog").classList.toggle("active", screen === "catalog");
+
+      if (screen === "users") renderUsersScreen();
+      if (screen === "catalog") renderCatalogScreen();
+      if (screen === "registerProduct") renderProducts();
     }
 
-    function toggleConfigModal() {
-      document.getElementById("githubConfigCard").classList.toggle("hidden");
+    function getSavedGitHubToken() {
+      return localStorage.getItem("gh_pat_token") || "";
+    }
+
+    function saveGitHubToken(token) {
+      localStorage.setItem("gh_pat_token", token);
+    }
+
+    function registerActiveSession(email) {
+      const sessions = getActiveSessions();
+      sessions[email] = new Date().toISOString();
+      localStorage.setItem("validade_active_sessions", JSON.stringify(sessions));
+    }
+
+    function removeActiveSession(email) {
+      if (!email) return;
+      const sessions = getActiveSessions();
+      delete sessions[email];
+      localStorage.setItem("validade_active_sessions", JSON.stringify(sessions));
+    }
+
+    function getActiveSessions() {
+      try {
+        return JSON.parse(localStorage.getItem("validade_active_sessions")) || {};
+      } catch {
+        return {};
+      }
     }
 
     // ==========================================
@@ -582,44 +753,51 @@
       return decodeURIComponent(escape(atob(str)));
     }
 
-    async function fetchDatabaseFromGitHub() {
-      const cfg = getGitHubConfig();
-      if (!cfg.owner || !cfg.repo || !cfg.token) {
-        throw new Error("Configure o repositório e o Token do GitHub primeiro.");
+    function normalizeDbStructure() {
+      if (!Array.isArray(dbData.users)) dbData.users = [];
+      if (!Array.isArray(dbData.products)) dbData.products = [];
+      if (!Array.isArray(dbData.catalog)) dbData.catalog = [];
+    }
+
+    async function fetchDatabaseFromGitHub(overrideToken = null) {
+      const token = overrideToken || getSavedGitHubToken();
+      const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}?t=${Date.now()}`;
+      
+      const headers = {
+        "Accept": "application/vnd.github.v3+json"
+      };
+      if (token) {
+        headers["Authorization"] = `Bearer ${token}`;
       }
 
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}?t=${Date.now()}`;
-      const res = await fetch(url, {
-        headers: {
-          "Authorization": `Bearer ${cfg.token}`,
-          "Accept": "application/vnd.github.v3+json"
-        }
-      });
+      const res = await fetch(url, { headers });
 
       if (res.status === 404) {
-        // Arquivo ainda não existe, inicializa estrutura vazia
         currentFileSha = null;
-        dbData = { users: [], products: [] };
+        dbData = { users: [], products: [], catalog: [] };
         return dbData;
       }
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(`Erro GitHub: ${err.message || res.statusText}`);
+        throw new Error(`Erro ao acessar banco de dados: ${err.message || res.statusText}`);
       }
 
       const data = await res.json();
       currentFileSha = data.sha;
       const decoded = base64ToUtf8(data.content.replace(/\n/g, ""));
       dbData = JSON.parse(decoded);
-      if (!dbData.users) dbData.users = [];
-      if (!dbData.products) dbData.products = [];
+      normalizeDbStructure();
       return dbData;
     }
 
-    async function saveDatabaseToGitHub(commitMessage) {
-      const cfg = getGitHubConfig();
-      const url = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path}`;
+    async function saveDatabaseToGitHub(commitMessage, overrideToken = null) {
+      const token = overrideToken || getSavedGitHubToken();
+      if (!token) {
+        throw new Error("Token de gravação não encontrado. Crie um usuário informando o token primeiro.");
+      }
+
+      const url = `https://api.github.com/repos/${GITHUB_CONFIG.owner}/${GITHUB_CONFIG.repo}/contents/${GITHUB_CONFIG.path}`;
       
       const body = {
         message: commitMessage,
@@ -633,7 +811,7 @@
       const res = await fetch(url, {
         method: "PUT",
         headers: {
-          "Authorization": `Bearer ${cfg.token}`,
+          "Authorization": `Bearer ${token}`,
           "Accept": "application/vnd.github.v3+json",
           "Content-Type": "application/json"
         },
@@ -642,11 +820,133 @@
 
       if (!res.ok) {
         const err = await res.json();
-        throw new Error(`Falha ao salvar no GitHub: ${err.message}`);
+        throw new Error(`Falha ao salvar dados: ${err.message}`);
       }
 
       const result = await res.json();
       currentFileSha = result.content.sha;
+    }
+
+    // ==========================================
+    // TELA USUÁRIOS & CATÁLOGO
+    // ==========================================
+    function renderUsersScreen() {
+      const listEl = document.getElementById("usersScreenList");
+      const sessions = getActiveSessions();
+      const emails = new Set([
+        ...dbData.users.map(u => u.email),
+        ...Object.keys(sessions),
+        ...(currentUser ? [currentUser.email] : [])
+      ]);
+
+      if (emails.size === 0) {
+        listEl.innerHTML = `<li style="color:var(--muted);">Nenhum usuário encontrado.</li>`;
+        return;
+      }
+
+      listEl.innerHTML = [...emails].map(email => {
+        const isCurrent = currentUser && currentUser.email === email;
+        const isLogged = Boolean(sessions[email]) || isCurrent;
+        let badge = `<span class="badge" style="background:#e2e8f0; color:#475569;">Cadastrado</span>`;
+        if (isCurrent) {
+          badge = `<span class="badge badge-success">Logado (atual)</span>`;
+        } else if (isLogged) {
+          badge = `<span class="badge badge-warning">Logado</span>`;
+        }
+        return `
+          <li>
+            <span><strong>${email}</strong></span>
+            ${badge}
+          </li>
+        `;
+      }).join("");
+    }
+
+    function upsertCatalogItem(barcode, name, createdBy) {
+      const cleanCode = barcode.trim();
+      const cleanName = name.trim();
+      if (!cleanCode || !cleanName) return;
+
+      const idx = dbData.catalog.findIndex(item => item.barcode === cleanCode);
+      if (idx >= 0) {
+        dbData.catalog[idx].name = cleanName;
+        dbData.catalog[idx].updatedAt = new Date().toISOString();
+        dbData.catalog[idx].updatedBy = createdBy;
+      } else {
+        dbData.catalog.push({
+          barcode: cleanCode,
+          name: cleanName,
+          createdBy,
+          createdAt: new Date().toISOString()
+        });
+      }
+    }
+
+    async function handleCatalogSave(e) {
+      e.preventDefault();
+      const barcode = document.getElementById("catBarcode").value.trim();
+      const name = document.getElementById("catName").value.trim();
+      const actor = currentUser ? currentUser.email : "colaborador";
+
+      setLoading(true);
+      try {
+        await fetchDatabaseFromGitHub();
+        upsertCatalogItem(barcode, name, actor);
+        await saveDatabaseToGitHub(`Catálogo: ${barcode} - ${name}`);
+
+        document.getElementById("catalogProductForm").reset();
+        if (document.getElementById("prodBarcode").value.trim() === barcode) {
+          document.getElementById("prodName").value = name;
+          lookupCatalogByBarcode();
+        }
+        renderCatalogScreen();
+        showAlert("Produto salvo no catálogo com sucesso!", "success");
+      } catch (err) {
+        showAlert(err.message, "error");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function renderCatalogScreen() {
+      const listEl = document.getElementById("catalogList");
+      if (!dbData.catalog.length) {
+        listEl.innerHTML = `<p class="text-center" style="color:var(--muted); padding:1.5rem 0;">Nenhum produto no catálogo ainda.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = dbData.catalog.map(item => `
+        <div class="product-item" style="border-left-color: var(--primary);">
+          <div>
+            <div class="prod-title">${item.name}</div>
+            <div class="prod-meta">
+              <span>🏷️ <strong>Cód:</strong> ${item.barcode}</span>
+              ${item.createdBy ? `<span>👤 <strong>Por:</strong> ${item.createdBy}</span>` : ""}
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function lookupCatalogByBarcode() {
+      const code = document.getElementById("prodBarcode").value.trim();
+      const nameInput = document.getElementById("prodName");
+      const hintEl = document.getElementById("catalogStatusHint");
+
+      if (!code) {
+        hintEl.textContent = "";
+        return;
+      }
+
+      const found = dbData.catalog.find(item => item.barcode === code);
+      if (found) {
+        nameInput.value = found.name;
+        hintEl.textContent = "Produto encontrado no catálogo.";
+        hintEl.style.color = "#047857";
+      } else {
+        hintEl.textContent = "Código não cadastrado: preencha o nome normalmente e o cadastro será criado.";
+        hintEl.style.color = "#64748b";
+      }
     }
 
     // ==========================================
@@ -665,14 +965,14 @@
       const password = document.getElementById("regPassword").value;
       const token = document.getElementById("regToken").value.trim();
 
-      if (token !== ACCESS_TOKEN_REQUIRED) {
-        showAlert("Token de acesso inválido! Você não tem permissão para criar usuário.", "error");
+      if (!token) {
+        showAlert("Informe o Token para criar um novo usuário.", "error");
         return;
       }
 
       setLoading(true);
       try {
-        await fetchDatabaseFromGitHub();
+        await fetchDatabaseFromGitHub(token);
 
         const exists = dbData.users.some(u => u.email === email);
         if (exists) {
@@ -684,16 +984,18 @@
         dbData.users.push({
           id: Date.now().toString(),
           email,
-          password, // Em produção real, recomenda-se hash SHA-256
+          password,
           createdAt: new Date().toISOString()
         });
 
-        await saveDatabaseToGitHub(`Novo usuário cadastrado: ${email}`);
+        await saveDatabaseToGitHub(`Novo usuário cadastrado: ${email}`, token);
+        saveGitHubToken(token);
+
         showAlert("Usuário criado com sucesso! Faça login para continuar.", "success");
         document.getElementById("registerForm").reset();
         switchAuthTab("login");
       } catch (err) {
-        showAlert(err.message, "error");
+        showAlert("Token inválido ou sem permissão no repositório: " + err.message, "error");
       } finally {
         setLoading(false);
       }
@@ -717,6 +1019,7 @@
 
         currentUser = { email: user.email };
         sessionStorage.setItem("validade_user", JSON.stringify(currentUser));
+        registerActiveSession(user.email);
         showApp();
       } catch (err) {
         showAlert(err.message, "error");
@@ -726,20 +1029,26 @@
     }
 
     function logout() {
+      if (currentUser) {
+        removeActiveSession(currentUser.email);
+      }
       currentUser = null;
       sessionStorage.removeItem("validade_user");
       stopScanner();
-      document.getElementById("appSection").classList.add("hidden");
+      stopCatalogScanner();
+      document.getElementById("screenRegisterProduct").classList.add("hidden");
+      document.getElementById("screenUsers").classList.add("hidden");
+      document.getElementById("screenCatalog").classList.add("hidden");
       document.getElementById("loggedUserArea").classList.add("hidden");
       document.getElementById("authSection").classList.remove("hidden");
     }
 
     async function showApp() {
       document.getElementById("authSection").classList.add("hidden");
-      document.getElementById("appSection").classList.remove("hidden");
       document.getElementById("loggedUserArea").classList.remove("hidden");
       document.getElementById("userEmailDisplay").textContent = currentUser.email;
       await loadDatabase();
+      navigateToScreen(activeScreen || "registerProduct");
     }
 
     // ==========================================
@@ -762,11 +1071,14 @@
         (decodedText) => {
           document.getElementById("prodBarcode").value = decodedText;
           stopScanner();
+          lookupCatalogByBarcode();
           showAlert(`Código lido: ${decodedText}`, "success");
-          document.getElementById("prodName").focus();
+          if (!document.getElementById("prodName").value) {
+            document.getElementById("prodName").focus();
+          }
         },
         () => {}
-      ).catch(err => {
+      ).catch(() => {
         isScanning = false;
         readerEl.style.display = "none";
         showAlert("Não foi possível acessar a câmera. Verifique as permissões.", "error");
@@ -782,6 +1094,43 @@
       }
     }
 
+    function toggleCatalogScanner() {
+      const readerEl = document.getElementById("catalogReader");
+      if (isCatalogScanning) {
+        stopCatalogScanner();
+        return;
+      }
+
+      readerEl.style.display = "block";
+      catalogQrCode = new Html5Qrcode("catalogReader");
+      isCatalogScanning = true;
+
+      catalogQrCode.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: { width: 250, height: 120 } },
+        (decodedText) => {
+          document.getElementById("catBarcode").value = decodedText;
+          stopCatalogScanner();
+          showAlert(`Código lido: ${decodedText}`, "success");
+          document.getElementById("catName").focus();
+        },
+        () => {}
+      ).catch(() => {
+        isCatalogScanning = false;
+        readerEl.style.display = "none";
+        showAlert("Não foi possível acessar a câmera. Verifique as permissões.", "error");
+      });
+    }
+
+    function stopCatalogScanner() {
+      if (catalogQrCode && isCatalogScanning) {
+        catalogQrCode.stop().then(() => {
+          document.getElementById("catalogReader").style.display = "none";
+          isCatalogScanning = false;
+        }).catch(() => {});
+      }
+    }
+
     // ==========================================
     // PRODUTOS, FILTROS E RENDERIZAÇÃO
     // ==========================================
@@ -791,6 +1140,8 @@
         await fetchDatabaseFromGitHub();
         populateUserFilter();
         renderProducts();
+        renderUsersScreen();
+        renderCatalogScreen();
       } catch (err) {
         showAlert(err.message, "error");
       } finally {
@@ -807,7 +1158,6 @@
 
       setLoading(true);
       try {
-        // Busca versão mais recente antes de salvar para evitar conflito de SHA
         await fetchDatabaseFromGitHub();
 
         const newProduct = {
@@ -821,12 +1171,19 @@
         };
 
         dbData.products.push(newProduct);
+        const alreadyInCatalog = dbData.catalog.some(item => item.barcode === barcode);
+        if (!alreadyInCatalog) {
+          upsertCatalogItem(barcode, name, currentUser.email);
+        }
+
         await saveDatabaseToGitHub(`Add produto: ${name} (Val: ${expiryDate}) por ${currentUser.email}`);
 
         document.getElementById("productForm").reset();
+        document.getElementById("catalogStatusHint").textContent = "";
         populateUserFilter();
         renderProducts();
-        showAlert("Produto salvo com sucesso no GitHub!", "success");
+        renderCatalogScreen();
+        showAlert("Produto salvo com sucesso!", "success");
       } catch (err) {
         showAlert(err.message, "error");
       } finally {
@@ -885,10 +1242,8 @@
       const statusFilter = document.getElementById("filterStatus").value;
       const userFilter = document.getElementById("filterUser").value;
 
-      // 1. Ordenar sempre pela data de validade mais próxima primeiro
       let sorted = [...dbData.products].sort((a, b) => new Date(a.expiryDate) - new Date(b.expiryDate));
 
-      // Atualizar Estatísticas Gerais
       let expiredQty = 0;
       let soonQty = 0;
       sorted.forEach(p => {
@@ -901,7 +1256,6 @@
       document.getElementById("statExpiringSoon").textContent = soonQty;
       document.getElementById("statExpired").textContent = expiredQty;
 
-      // 2. Aplicar Filtros
       const filtered = sorted.filter(p => {
         const days = getDaysUntilExpiry(p.expiryDate);
         const matchesSearch = p.name.toLowerCase().includes(search) || p.barcode.includes(search);
@@ -949,7 +1303,7 @@
                 <span>👤 <strong>Criado por:</strong> ${p.createdBy}</span>
               </div>
             </div>
-            <button class="btn-danger" onclick="deleteProduct('${p.id}')">Excluir</button>
+            <button type="button" class="btn-danger" onclick="deleteProduct('${p.id}')">Excluir</button>
           </div>
         `;
       }).join("");
