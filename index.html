@@ -10,7 +10,8 @@
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --bg: #f1f5f9;
+      --primary-soft: #eff6ff;
+      --bg: #f4f6fb;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
@@ -21,44 +22,53 @@
       --warning-bg: #fffbeb;
       --success: #10b981;
       --success-bg: #ecfdf5;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
     body {
-      background-color: var(--bg);
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 180px);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      line-height: 1.45;
     }
 
-    /* Header */
     header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0.75rem 1rem;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 0.85rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       gap: 0.5rem;
     }
 
     .brand {
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1.15rem;
-      color: var(--primary);
+      letter-spacing: -0.02em;
+      color: var(--text);
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.45rem;
       white-space: nowrap;
     }
 
@@ -66,56 +76,57 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      flex-wrap: wrap;
       justify-content: flex-end;
     }
 
     .user-info {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
+      gap: 0.45rem;
+      font-size: 0.82rem;
     }
 
     .user-email-text {
       font-weight: 600;
-      max-width: 170px;
+      color: var(--muted);
+      max-width: 150px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    /* Menu pequeno de atalho no canto superior direito */
     .shortcut-menu {
       position: relative;
     }
 
     .shortcut-trigger {
-      background: #f8fafc;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 0.4rem 0.65rem;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.16);
+      padding: 0.52rem 0.8rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      min-height: 38px;
     }
 
     .shortcut-trigger:hover {
-      background: #e2e8f0;
+      background: #dbeafe;
     }
 
     .shortcut-dropdown {
       position: absolute;
-      top: calc(100% + 4px);
+      top: calc(100% + 8px);
       right: 0;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-      min-width: 175px;
-      padding: 0.3rem;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      min-width: 185px;
+      padding: 0.4rem;
       display: flex;
       flex-direction: column;
+      gap: 0.2rem;
       z-index: 50;
     }
 
@@ -123,10 +134,10 @@
       background: transparent;
       color: var(--text);
       justify-content: flex-start;
-      padding: 0.45rem 0.65rem;
-      font-size: 0.82rem;
-      font-weight: 500;
-      border-radius: 6px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 9px;
       width: 100%;
       text-align: left;
     }
@@ -136,108 +147,112 @@
     }
 
     .shortcut-item.active {
-      background: #eff6ff;
+      background: var(--primary-soft);
       color: var(--primary);
       font-weight: 700;
     }
 
-    /* Container */
     .container {
       width: 100%;
-      max-width: 960px;
-      margin: 1.25rem auto;
-      padding: 0 1rem;
+      max-width: 680px;
+      margin: 1rem auto 2rem;
+      padding: 0 0.85rem;
       flex: 1;
     }
 
-    /* Cards & Forms */
     .card {
       background: var(--card);
-      border-radius: 12px;
-      padding: 1.35rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-      border: 1px solid var(--border);
-      margin-bottom: 1.25rem;
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      margin-bottom: 1rem;
     }
 
     h2 {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
       margin-bottom: 1rem;
+      color: var(--text);
     }
 
     .form-group {
-      margin-bottom: 1rem;
+      margin-bottom: 0.95rem;
     }
 
     label {
       display: block;
-      font-size: 0.875rem;
-      font-weight: 600;
-      margin-bottom: 0.375rem;
-      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
     }
 
     input, select {
       width: 100%;
-      padding: 0.65rem 0.85rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
+      min-height: 46px;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 1rem;
       outline: none;
-      transition: border-color 0.2s;
-      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      background: #f8fafc;
+      color: var(--text);
     }
 
     input:focus, select:focus {
+      background: #ffffff;
       border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .row {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
     }
 
     @media (max-width: 640px) {
-      .container {
-        margin: 0.85rem auto;
-        padding: 0 0.75rem;
-      }
-
-      .card {
-        padding: 1rem;
-        border-radius: 10px;
-      }
-
-      .row {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
-      }
-
       .user-email-text {
         display: none;
       }
     }
 
-    /* Buttons */
     button {
       cursor: pointer;
       border: none;
-      border-radius: 8px;
-      padding: 0.65rem 1.15rem;
-      font-size: 0.92rem;
-      font-weight: 600;
-      transition: all 0.2s;
+      border-radius: var(--radius-md);
+      min-height: 44px;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.94rem;
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.45rem;
     }
 
+    button:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
       color: white;
       width: 100%;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
     }
 
     .btn-primary:hover {
@@ -245,48 +260,74 @@
     }
 
     .btn-secondary {
-      background: #e2e8f0;
+      background: #eef2f6;
       color: var(--text);
     }
 
     .btn-secondary:hover {
-      background: #cbd5e1;
+      background: #e2e8f0;
+    }
+
+    .btn-edit {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.18);
+      min-height: 36px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-edit:hover {
+      background: #dbeafe;
     }
 
     .btn-danger {
+      background: #fee2e2;
+      color: #b91c1c;
+      min-height: 36px;
+      padding: 0.4rem 0.8rem;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-danger:hover {
       background: var(--danger);
-      color: white;
-      padding: 0.4rem 0.75rem;
-      font-size: 0.8rem;
+      color: #ffffff;
     }
 
     .btn-sm {
-      padding: 0.45rem 0.8rem;
+      min-height: 36px;
+      padding: 0.42rem 0.8rem;
       font-size: 0.82rem;
+      border-radius: var(--radius-sm);
     }
 
-    /* Tabs (Login / Cadastro) */
     .tabs {
-      display: flex;
-      gap: 0.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
       margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.5rem;
+      background: #f1f5f9;
+      padding: 0.35rem;
+      border-radius: var(--radius-md);
     }
 
     .tab-btn {
       background: transparent;
       color: var(--muted);
-      padding: 0.5rem 0.9rem;
+      min-height: 40px;
+      padding: 0.5rem 0.8rem;
       font-size: 0.88rem;
+      border-radius: 9px;
     }
 
     .tab-btn.active {
-      background: var(--primary);
-      color: white;
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    /* Scanner */
     .barcode-wrapper {
       display: flex;
       gap: 0.5rem;
@@ -297,84 +338,86 @@
       min-width: 0;
     }
 
+    .barcode-wrapper button {
+      flex-shrink: 0;
+      padding: 0 0.9rem;
+    }
+
     #reader, #catalogReader {
       width: 100%;
       margin-top: 0.75rem;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       overflow: hidden;
       display: none;
+      border: 1px solid var(--border);
     }
 
     .catalog-hint {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 0.35rem;
+      margin-top: 0.4rem;
     }
 
-    /* Filters & Stats */
     .stats-bar {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    @media (max-width: 540px) {
-      .stats-bar {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-      }
+      gap: 0.55rem;
+      margin-bottom: 1rem;
     }
 
     .stat-box {
       background: var(--card);
-      padding: 0.9rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
+      padding: 0.85rem 0.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      box-shadow: var(--shadow-sm);
       text-align: center;
     }
 
     .stat-num {
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: 1.35rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 0.2rem;
     }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 0.7rem;
+      font-weight: 600;
       color: var(--muted);
+      line-height: 1.25;
     }
 
     .filters {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
       margin-bottom: 1rem;
     }
 
-    @media (max-width: 700px) {
+    @media (min-width: 640px) {
       .filters {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    /* Product List & Catalog List */
     .product-list {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .product-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-left: 5px solid var(--success);
-      border-radius: 10px;
-      padding: 1rem;
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 0.85rem;
+      gap: 0.75rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
     }
 
     .product-item.expired {
@@ -389,30 +432,34 @@
 
     .prod-title {
       font-weight: 700;
-      font-size: 1.02rem;
-      margin-bottom: 0.25rem;
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
       word-break: break-word;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .prod-meta {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
+      gap: 0.45rem 0.85rem;
     }
 
     .users-table-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
 
     .users-table-list li {
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -423,40 +470,46 @@
     }
 
     .badge {
-      padding: 0.22rem 0.55rem;
+      padding: 0.24rem 0.6rem;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 700;
+      letter-spacing: 0.01em;
     }
 
     .badge-danger { background: #fee2e2; color: #b91c1c; }
     .badge-warning { background: #fef3c7; color: #b45309; }
     .badge-success { background: #d1fae5; color: #047857; }
 
-    /* Utilities */
     .hidden { display: none !important; }
     .text-center { text-align: center; }
+
     .alert {
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
       margin-bottom: 1rem;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
       display: none;
+      box-shadow: var(--shadow-sm);
     }
+
     .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
     .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
 
-    /* Loader Overlay */
     #loader {
       position: fixed;
       inset: 0;
-      background: rgba(255,255,255,0.85);
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       z-index: 1500;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.95rem;
       color: var(--primary);
     }
   </style>
@@ -555,21 +608,21 @@
             <label>Código de Barras</label>
             <div class="barcode-wrapper">
               <input type="text" id="prodBarcode" required placeholder="Escaneie ou digite o código" oninput="lookupCatalogByBarcode()" />
-              <button type="button" class="btn-secondary" onclick="toggleScanner()">📷 Ler Código</button>
+              <button type="button" class="btn-secondary" onclick="toggleScanner()">📷Escanear </button>
             </div>
             <div id="reader"></div>
           </div>
 
           <div class="form-group">
             <label>Nome do Produto</label>
-            <input type="text" id="prodName" required placeholder="Ex: Leite Integral 1L" />
+            <input type="text" id="prodName" required placeholder="" />
             <div id="catalogStatusHint" class="catalog-hint"></div>
           </div>
 
           <div class="row">
             <div class="form-group">
               <label>Quantidade</label>
-              <input type="number" id="prodQty" min="1" required placeholder="Ex: 12" />
+              <input type="number" id="prodQty" min="1" required placeholder="" />
             </div>
             <div class="form-group">
               <label>Data de Validade</label>
@@ -659,7 +712,7 @@
       path: "database.json"
     };
 
-    let currentUser = JSON.parse(sessionStorage.getItem("validade_user")) || null;
+   let currentUser = JSON.parse(localStorage.getItem("validade_user")) || null;
     let activeScreen = "registerProduct";
     let dbData = { users: [], products: [], catalog: [] };
     let currentFileSha = null;
@@ -908,6 +961,19 @@
       }
     }
 
+   function editCatalogItem(barcode) {
+      const item = dbData.catalog.find(entry => entry.barcode === barcode);
+      if (!item) return;
+
+      document.getElementById("catBarcode").value = item.barcode;
+      document.getElementById("catName").value = item.name;
+
+      const nameInput = document.getElementById("catName");
+      nameInput.focus();
+      nameInput.select();
+      document.getElementById("catalogProductForm").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function renderCatalogScreen() {
       const listEl = document.getElementById("catalogList");
       if (!dbData.catalog.length) {
@@ -924,6 +990,28 @@
               ${item.createdBy ? `<span>👤 <strong>Por:</strong> ${item.createdBy}</span>` : ""}
             </div>
           </div>
+          <button type="button" class="btn-edit" onclick="editCatalogItem('${item.barcode.replace(/'/g, "\\'")}')">Editar</button>
+        </div>
+      `).join("");
+    }
+
+    function renderCatalogScreen() {
+      const listEl = document.getElementById("catalogList");
+      if (!dbData.catalog.length) {
+        listEl.innerHTML = `<p class="text-center" style="color:var(--muted); padding:1.5rem 0;">Nenhum produto no catálogo ainda.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = dbData.catalog.map(item => `
+        <div class="product-item" style="border-left-color: var(--primary);">
+          <div>
+            <div class="prod-title">${item.name}</div>
+            <div class="prod-meta">
+              <span>🏷️ <strong>Cód:</strong> ${item.barcode}</span>
+              ${item.createdBy ? `<span>👤 <strong>Por:</strong> ${item.createdBy}</span>` : ""}
+            </div>
+          </div>
+          <button type="button" class="btn-edit" onclick="editCatalogItem('${item.barcode.replace(/'/g, "\\'")}')">Editar</button>
         </div>
       `).join("");
     }
@@ -1001,7 +1089,7 @@
       }
     }
 
-    async function handleLogin(e) {
+   async function handleLogin(e) {
       e.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
@@ -1018,7 +1106,7 @@
         }
 
         currentUser = { email: user.email };
-        sessionStorage.setItem("validade_user", JSON.stringify(currentUser));
+        localStorage.setItem("validade_user", JSON.stringify(currentUser));
         registerActiveSession(user.email);
         showApp();
       } catch (err) {
@@ -1033,7 +1121,7 @@
         removeActiveSession(currentUser.email);
       }
       currentUser = null;
-      sessionStorage.removeItem("validade_user");
+      localStorage.removeItem("validade_user");
       stopScanner();
       stopCatalogScanner();
       document.getElementById("screenRegisterProduct").classList.add("hidden");
@@ -1048,9 +1136,16 @@
       document.getElementById("loggedUserArea").classList.remove("hidden");
       document.getElementById("userEmailDisplay").textContent = currentUser.email;
       await loadDatabase();
+
+      const stillExists = dbData.users.some(u => u.email === currentUser.email);
+      if (!stillExists) {
+        logout();
+        showAlert("Sua sessão expirou ou o usuário foi removido. Faça login novamente.", "error");
+        return;
+      }
+
       navigateToScreen(activeScreen || "registerProduct");
     }
-
     // ==========================================
     // LEITOR DE CÓDIGO DE BARRAS (CÂMERA)
     // ==========================================
