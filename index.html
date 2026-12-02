@@ -6,7 +6,7 @@
   <title>Controle de Validade - Freego</title>
   <!-- Biblioteca para leitura de Código de Barras via Câmera -->
   <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
-  <style>
+<style>
     :root {
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
@@ -62,19 +62,19 @@
     }
 
     .brand {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  white-space: nowrap;
-}
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+    }
 
-.brand-logo {
-  height: 36px;
-  width: auto;
-  max-width: 150px;
-  object-fit: contain;
-  display: block;
-}
+    .brand-logo {
+      height: 36px;
+      width: auto;
+      max-width: 150px;
+      object-fit: contain;
+      display: block;
+    }
 
     .header-right {
       display: flex;
@@ -332,22 +332,9 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-   .barcode-wrapper {
+    .barcode-wrapper {
       display: flex;
       gap: 0.5rem;
-      align-items: stretch;
-    }
-
-    .barcode-wrapper .field-btn {
-      flex: 1;
-      width: auto;
-      min-width: 0;
-    }
-
-    .barcode-wrapper button:last-of-type {
-      flex-shrink: 0;
-      white-space: nowrap;
-      padding: 0 0.85rem;
     }
 
     .barcode-wrapper input {
@@ -418,118 +405,7 @@
       }
     }
 
-    .product-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-    }
-
-    .product-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--success);
-      border-radius: var(--radius-md);
-      padding: 0.95rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
-    }
-
-    .product-item.expired {
-      border-left-color: var(--danger);
-      background: var(--danger-bg);
-    }
-
-    .product-item.warning {
-      border-left-color: var(--warning);
-      background: var(--warning-bg);
-    }
-
-    .prod-title {
-      font-weight: 700;
-      font-size: 0.98rem;
-      margin-bottom: 0.35rem;
-      word-break: break-word;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .prod-meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem 0.85rem;
-    }
-
-    .users-table-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-
-    .users-table-list li {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 0.85rem 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      background: #f8fafc;
-      font-size: 0.9rem;
-    }
-
-    .badge {
-      padding: 0.24rem 0.6rem;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-    }
-
-    .badge-danger { background: #fee2e2; color: #b91c1c; }
-    .badge-warning { background: #fef3c7; color: #b45309; }
-    .badge-success { background: #d1fae5; color: #047857; }
-
-    .hidden { display: none !important; }
-    .text-center { text-align: center; }
-
-    .alert {
-      padding: 0.85rem 1rem;
-      border-radius: var(--radius-md);
-      margin-bottom: 1rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: none;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
-    .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
-
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: rgba(248, 250, 252, 0.82);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      z-index: 1500;
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--primary);
-    }
-.field-btn {
+    .field-btn {
       width: 100%;
       min-height: 46px;
       padding: 0.7rem 0.95rem;
@@ -537,7 +413,7 @@
       border-radius: var(--radius-md);
       background: #f8fafc;
       color: var(--text);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -629,6 +505,122 @@
       border-color: var(--primary);
       color: var(--primary);
     }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+  .product-item {
+      background: rgba(16, 185, 129, 0.05);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--success);
+      border-radius: var(--radius-md);
+      padding: 0.95rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .product-item.expired {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.07);
+    }
+
+    .product-item.warning {
+      border-left-color: var(--warning);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .prod-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      word-break: break-word;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .prod-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+    }
+
+    .users-table-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .users-table-list li {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #f8fafc;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      padding: 0.24rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-danger { background: #fee2e2; color: #b91c1c; }
+    .badge-warning { background: #fef3c7; color: #b45309; }
+    .badge-success { background: #d1fae5; color: #047857; }
+
+    .hidden { display: none !important; }
+    .text-center { text-align: center; }
+
+    .alert {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: rgba(248, 250, 252, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 1500;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+.product-item.soon-30 {
+      border-left-color: #f97316;
+      background: rgba(249, 115, 22, 0.08);
+    }
   </style>
 </head>
 <body>
@@ -674,52 +666,30 @@
 
       <!-- Form Login -->
       <form id="loginForm" onsubmit="handleLogin(event)">
-        <input type="hidden" id="loginEmail" required />
-        <input type="hidden" id="loginPassword" required />
-
         <div class="form-group">
           <label>E-mail</label>
-          <button type="button" class="field-btn" onclick="openInputPicker('loginEmail', 'E-mail de Acesso', 'email', 'seu@email.com')">
-            <span id="valLoginEmail" class="field-btn-placeholder">Toque para informar o e-mail</span>
-            <span class="field-btn-action">Digitar</span>
-          </button>
+          <input type="email" id="loginEmail" required placeholder="seu@email.com" />
         </div>
         <div class="form-group">
           <label>Senha</label>
-          <button type="button" class="field-btn" onclick="openInputPicker('loginPassword', 'Senha de Acesso', 'password', '••••••••')">
-            <span id="valLoginPassword" class="field-btn-placeholder">Toque para informar a senha</span>
-            <span class="field-btn-action">Senha</span>
-          </button>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
         </div>
         <button type="submit" class="btn-primary">Acessar Sistema</button>
       </form>
 
       <!-- Form Cadastro -->
       <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
-        <input type="hidden" id="regEmail" required />
-        <input type="hidden" id="regPassword" required />
-        <input type="hidden" id="regToken" required />
-
         <div class="form-group">
           <label>E-mail</label>
-          <button type="button" class="field-btn" onclick="openInputPicker('regEmail', 'Novo E-mail', 'email', 'novo@email.com')">
-            <span id="valRegEmail" class="field-btn-placeholder">Toque para informar o e-mail</span>
-            <span class="field-btn-action">Digitar</span>
-          </button>
+          <input type="email" id="regEmail" required placeholder="novo@email.com" />
         </div>
         <div class="form-group">
           <label>Senha</label>
-          <button type="button" class="field-btn" onclick="openInputPicker('regPassword', 'Criar Senha', 'password', 'Crie uma senha')">
-            <span id="valRegPassword" class="field-btn-placeholder">Toque para criar uma senha</span>
-            <span class="field-btn-action">Senha</span>
-          </button>
+          <input type="password" id="regPassword" required placeholder="Crie uma senha" />
         </div>
         <div class="form-group">
           <label>Token</label>
-          <button type="button" class="field-btn" onclick="openInputPicker('regToken', 'Token do Repositório', 'password', 'Cole o token aqui')">
-            <span id="valRegToken" class="field-btn-placeholder">Toque para colar o token</span>
-            <span class="field-btn-action">Token</span>
-          </button>
+          <input type="password" id="regToken" required placeholder="Cole o token aqui" />
         </div>
         <button type="submit" class="btn-primary">Cadastrar Usuário</button>
       </form>
@@ -754,18 +724,10 @@
           <button type="button" class="btn-secondary btn-sm" onclick="toggleExpiryControl(false)">Fechar</button>
         </div>
         <form id="productForm" onsubmit="handleAddProduct(event)">
-          <input type="hidden" id="prodBarcode" required />
-          <input type="hidden" id="prodName" required />
-          <input type="hidden" id="prodQty" required />
-          <input type="hidden" id="prodExpiry" required />
-
           <div class="form-group">
             <label>Código de Barras</label>
             <div class="barcode-wrapper">
-              <button type="button" class="field-btn" onclick="openInputPicker('prodBarcode', 'Código de Barras', 'text', 'Escaneie ou digite o código')">
-                <span id="valProdBarcode" class="field-btn-placeholder">Toque para informar o código</span>
-                <span class="field-btn-action">Informar</span>
-              </button>
+              <input type="text" id="prodBarcode" required placeholder="Escaneie ou digite o código" oninput="lookupCatalogByBarcode()" />
               <button type="button" class="btn-secondary" onclick="toggleScanner()">📷Escanear </button>
             </div>
             <div id="reader"></div>
@@ -773,27 +735,18 @@
 
           <div class="form-group">
             <label>Nome do Produto</label>
-            <button type="button" class="field-btn" onclick="openInputPicker('prodName', 'Nome do Produto', 'text', 'Digite o nome do produto')">
-              <span id="valProdName" class="field-btn-placeholder">Toque para digitar o nome</span>
-              <span class="field-btn-action">Digitar</span>
-            </button>
+            <input type="text" id="prodName" required placeholder="" />
             <div id="catalogStatusHint" class="catalog-hint"></div>
           </div>
 
           <div class="row">
             <div class="form-group">
               <label>Quantidade</label>
-              <button type="button" class="field-btn" onclick="openInputPicker('prodQty', 'Quantidade', 'number', 'Ex: 10', { min: 1 })">
-                <span id="valProdQty" class="field-btn-placeholder">Toque para definir qtd</span>
-                <span class="field-btn-action">Qtd</span>
-              </button>
+              <input type="number" id="prodQty" min="1" required placeholder="" />
             </div>
             <div class="form-group">
               <label>Data de Validade</label>
-              <button type="button" class="field-btn" onclick="openInputPicker('prodExpiry', 'Data de Validade', 'date', '')">
-                <span id="valProdExpiry" class="field-btn-placeholder">Toque para escolher data</span>
-                <span class="field-btn-action">Data</span>
-              </button>
+              <input type="date" id="prodExpiry" required />
             </div>
           </div>
 
@@ -812,7 +765,7 @@
         <input type="hidden" id="filterUser" value="all" />
 
         <div class="filters">
-          <button type="button" class="field-btn" onclick="openInputPicker('filterSearch', 'Buscar por Nome ou Código', 'text', 'Digite nome ou código...')">
+          <button type="button" class="field-btn" onclick="openSearchPicker()">
             <span id="valFilterSearch" class="field-btn-placeholder">Buscar: Todos</span>
             <span class="field-btn-action">Buscar</span>
           </button>
@@ -850,16 +803,10 @@
         </div>
 
         <form id="catalogProductForm" onsubmit="handleCatalogSave(event)">
-          <input type="hidden" id="catBarcode" required />
-          <input type="hidden" id="catName" required />
-
           <div class="form-group">
             <label>Código de Barras</label>
             <div class="barcode-wrapper">
-              <button type="button" class="field-btn" onclick="openInputPicker('catBarcode', 'Código de Barras (Catálogo)', 'text', 'Escaneie ou digite o código')">
-                <span id="valCatBarcode" class="field-btn-placeholder">Toque para informar o código</span>
-                <span class="field-btn-action">Informar</span>
-              </button>
+              <input type="text" id="catBarcode" required placeholder="Escaneie ou digite o código" />
               <button type="button" class="btn-secondary" onclick="toggleCatalogScanner()">📷 Ler Código</button>
             </div>
             <div id="catalogReader"></div>
@@ -867,10 +814,7 @@
 
           <div class="form-group">
             <label>Nome do Produto</label>
-            <button type="button" class="field-btn" onclick="openInputPicker('catName', 'Nome no Catálogo', 'text', 'Ex: Arroz Agulhinha 5kg')">
-              <span id="valCatName" class="field-btn-placeholder">Toque para digitar o nome</span>
-              <span class="field-btn-action">Digitar</span>
-            </button>
+            <input type="text" id="catName" required placeholder="Ex: Arroz Agulhinha 5kg" />
           </div>
 
           <button type="submit" class="btn-primary">Salvar no Catálogo</button>
@@ -884,21 +828,21 @@
     </div>
   </div>
 
-  <!-- POPUP DE ENTRADA E SELEÇÃO -->
+  <!-- POPUP DE FILTRAGEM -->
   <div id="pickerModalBackdrop" class="picker-backdrop hidden" onclick="closePickerOnBackdrop(event)">
     <div class="picker-modal" onclick="event.stopPropagation()">
       <div class="picker-header">
-        <div id="pickerTitle" class="picker-title">Selecionar</div>
+        <div id="pickerTitle" class="picker-title">Filtrar</div>
         <button type="button" class="btn-secondary btn-sm" onclick="closePicker()">✕</button>
       </div>
 
       <div id="pickerInputArea" class="hidden">
         <div class="form-group" style="margin-bottom: 0.75rem;">
-          <input id="pickerFieldInput" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmPickerInput();}" />
+          <input type="text" id="pickerSearchInput" placeholder="Buscar por nome ou código..." onkeydown="if(event.key==='Enter'){event.preventDefault();confirmSearchPicker();}" />
         </div>
         <div style="display:flex; gap:0.5rem;">
-          <button type="button" class="btn-secondary" style="flex:1;" onclick="clearPickerInput()">Limpar</button>
-          <button type="button" class="btn-primary" style="flex:1;" onclick="confirmPickerInput()">Confirmar</button>
+          <button type="button" class="btn-secondary" style="flex:1;" onclick="clearSearchPicker()">Limpar</button>
+          <button type="button" class="btn-primary" style="flex:1;" onclick="confirmSearchPicker()">Aplicar</button>
         </div>
       </div>
 
@@ -1708,7 +1652,7 @@ toggleExpiryControl(false);
       return `${day}/${month}/${year}`;
     }
 
-    function renderProducts() {
+   function renderProducts() {
       const listEl = document.getElementById("productList");
       const search = document.getElementById("filterSearch").value.toLowerCase();
       const statusFilter = document.getElementById("filterStatus").value;
@@ -1751,19 +1695,21 @@ toggleExpiryControl(false);
         let statusClass = "";
         let badgeHtml = "";
 
-        if (days < 0) {
+       if (days < 0) {
           statusClass = "expired";
           badgeHtml = `<span class="badge badge-danger">Vencido há ${Math.abs(days)} dia(s)</span>`;
         } else if (days === 0) {
           statusClass = "expired";
           badgeHtml = `<span class="badge badge-danger">Vence HOJE!</span>`;
         } else if (days <= 7) {
-          statusClass = "warning";
-          badgeHtml = `<span class="badge badge-warning">Vence em ${days} dia(s)</span>`;
+          statusClass = "expired";
+          badgeHtml = `<span class="badge badge-danger">Vence em ${days} dia(s)</span>`;
+        } else if (days < 30) {
+          statusClass = "soon-30";
+          badgeHtml = `<span class="badge badge-orange">Vence em ${days} dia(s)</span>`;
         } else {
           badgeHtml = `<span class="badge badge-success">Vence em ${days} dia(s)</span>`;
         }
-
         return `
           <div class="product-item ${statusClass}">
             <div>
