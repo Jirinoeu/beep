@@ -332,9 +332,22 @@
       box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
     }
 
-    .barcode-wrapper {
+   .barcode-wrapper {
       display: flex;
       gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .barcode-wrapper .field-btn {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+
+    .barcode-wrapper button:last-of-type {
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 0 0.85rem;
     }
 
     .barcode-wrapper input {
@@ -516,6 +529,106 @@
       font-size: 0.95rem;
       color: var(--primary);
     }
+.field-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.7rem 0.95rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.96rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      text-align: left;
+    }
+
+    .field-btn:hover {
+      background: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .field-btn-placeholder {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .field-btn-action {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.25rem 0.55rem;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .picker-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 2000;
+    }
+
+    .picker-modal {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 1.15rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .picker-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .picker-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .picker-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .picker-option-btn {
+      width: 100%;
+      justify-content: flex-start;
+      background: #f8fafc;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      min-height: 46px;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+    }
+
+    .picker-option-btn.selected {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
   </style>
 </head>
 <body>
@@ -527,9 +640,9 @@
 
   <!-- Header -->
   <header>
- <div class="brand">
-  <img src="logo-juarez.png" alt="Juarez" class="brand-logo" />
-</div>
+    <div class="brand">
+      <img src="logo-juarez.png" alt="Juarez" class="brand-logo" />
+    </div>
 
     <div class="header-right">
       <div id="loggedUserArea" class="user-info hidden">
@@ -561,30 +674,52 @@
 
       <!-- Form Login -->
       <form id="loginForm" onsubmit="handleLogin(event)">
+        <input type="hidden" id="loginEmail" required />
+        <input type="hidden" id="loginPassword" required />
+
         <div class="form-group">
           <label>E-mail</label>
-          <input type="email" id="loginEmail" required placeholder="seu@email.com" />
+          <button type="button" class="field-btn" onclick="openInputPicker('loginEmail', 'E-mail de Acesso', 'email', 'seu@email.com')">
+            <span id="valLoginEmail" class="field-btn-placeholder">Toque para informar o e-mail</span>
+            <span class="field-btn-action">Digitar</span>
+          </button>
         </div>
         <div class="form-group">
           <label>Senha</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••" />
+          <button type="button" class="field-btn" onclick="openInputPicker('loginPassword', 'Senha de Acesso', 'password', '••••••••')">
+            <span id="valLoginPassword" class="field-btn-placeholder">Toque para informar a senha</span>
+            <span class="field-btn-action">Senha</span>
+          </button>
         </div>
         <button type="submit" class="btn-primary">Acessar Sistema</button>
       </form>
 
       <!-- Form Cadastro -->
       <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <input type="hidden" id="regEmail" required />
+        <input type="hidden" id="regPassword" required />
+        <input type="hidden" id="regToken" required />
+
         <div class="form-group">
           <label>E-mail</label>
-          <input type="email" id="regEmail" required placeholder="novo@email.com" />
+          <button type="button" class="field-btn" onclick="openInputPicker('regEmail', 'Novo E-mail', 'email', 'novo@email.com')">
+            <span id="valRegEmail" class="field-btn-placeholder">Toque para informar o e-mail</span>
+            <span class="field-btn-action">Digitar</span>
+          </button>
         </div>
         <div class="form-group">
           <label>Senha</label>
-          <input type="password" id="regPassword" required placeholder="Crie uma senha" />
+          <button type="button" class="field-btn" onclick="openInputPicker('regPassword', 'Criar Senha', 'password', 'Crie uma senha')">
+            <span id="valRegPassword" class="field-btn-placeholder">Toque para criar uma senha</span>
+            <span class="field-btn-action">Senha</span>
+          </button>
         </div>
         <div class="form-group">
           <label>Token</label>
-          <input type="password" id="regToken" required placeholder="Cole o token aqui" />
+          <button type="button" class="field-btn" onclick="openInputPicker('regToken', 'Token do Repositório', 'password', 'Cole o token aqui')">
+            <span id="valRegToken" class="field-btn-placeholder">Toque para colar o token</span>
+            <span class="field-btn-action">Token</span>
+          </button>
         </div>
         <button type="submit" class="btn-primary">Cadastrar Usuário</button>
       </form>
@@ -607,13 +742,30 @@
         </div>
       </div>
 
-      <div class="card">
-        <h2>➕Fazer Controle de Validade</h2>
+      <div style="margin-bottom: 1rem;">
+        <button type="button" id="toggleExpiryControlBtn" class="btn-primary" onclick="toggleExpiryControl()">
+          ➕ Fazer Controle de Validade
+        </button>
+      </div>
+
+      <div id="expiryControlCard" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; gap:0.5rem;">
+          <h2 style="margin:0;">➕Fazer Controle de Validade</h2>
+          <button type="button" class="btn-secondary btn-sm" onclick="toggleExpiryControl(false)">Fechar</button>
+        </div>
         <form id="productForm" onsubmit="handleAddProduct(event)">
+          <input type="hidden" id="prodBarcode" required />
+          <input type="hidden" id="prodName" required />
+          <input type="hidden" id="prodQty" required />
+          <input type="hidden" id="prodExpiry" required />
+
           <div class="form-group">
             <label>Código de Barras</label>
             <div class="barcode-wrapper">
-              <input type="text" id="prodBarcode" required placeholder="Escaneie ou digite o código" oninput="lookupCatalogByBarcode()" />
+              <button type="button" class="field-btn" onclick="openInputPicker('prodBarcode', 'Código de Barras', 'text', 'Escaneie ou digite o código')">
+                <span id="valProdBarcode" class="field-btn-placeholder">Toque para informar o código</span>
+                <span class="field-btn-action">Informar</span>
+              </button>
               <button type="button" class="btn-secondary" onclick="toggleScanner()">📷Escanear </button>
             </div>
             <div id="reader"></div>
@@ -621,18 +773,27 @@
 
           <div class="form-group">
             <label>Nome do Produto</label>
-            <input type="text" id="prodName" required placeholder="" />
+            <button type="button" class="field-btn" onclick="openInputPicker('prodName', 'Nome do Produto', 'text', 'Digite o nome do produto')">
+              <span id="valProdName" class="field-btn-placeholder">Toque para digitar o nome</span>
+              <span class="field-btn-action">Digitar</span>
+            </button>
             <div id="catalogStatusHint" class="catalog-hint"></div>
           </div>
 
           <div class="row">
             <div class="form-group">
               <label>Quantidade</label>
-              <input type="number" id="prodQty" min="1" required placeholder="" />
+              <button type="button" class="field-btn" onclick="openInputPicker('prodQty', 'Quantidade', 'number', 'Ex: 10', { min: 1 })">
+                <span id="valProdQty" class="field-btn-placeholder">Toque para definir qtd</span>
+                <span class="field-btn-action">Qtd</span>
+              </button>
             </div>
             <div class="form-group">
               <label>Data de Validade</label>
-              <input type="date" id="prodExpiry" required />
+              <button type="button" class="field-btn" onclick="openInputPicker('prodExpiry', 'Data de Validade', 'date', '')">
+                <span id="valProdExpiry" class="field-btn-placeholder">Toque para escolher data</span>
+                <span class="field-btn-action">Data</span>
+              </button>
             </div>
           </div>
 
@@ -646,17 +807,23 @@
           <button type="button" class="btn-secondary btn-sm" onclick="loadDatabase()">🔄 Atualizar</button>
         </div>
 
+        <input type="hidden" id="filterSearch" value="" />
+        <input type="hidden" id="filterStatus" value="all" />
+        <input type="hidden" id="filterUser" value="all" />
+
         <div class="filters">
-          <input type="text" id="filterSearch" placeholder="Buscar por nome ou código..." oninput="renderProducts()" />
-          <select id="filterStatus" onchange="renderProducts()">
-            <option value="all">Todos os prazos (Mais próximos primeiro)</option>
-            <option value="expired">Apenas Vencidos</option>
-            <option value="7days">Vencem em até 7 dias</option>
-            <option value="30days">Vencem em até 30 dias</option>
-          </select>
-          <select id="filterUser" onchange="renderProducts()">
-            <option value="all">Todos os usuários</option>
-          </select>
+          <button type="button" class="field-btn" onclick="openInputPicker('filterSearch', 'Buscar por Nome ou Código', 'text', 'Digite nome ou código...')">
+            <span id="valFilterSearch" class="field-btn-placeholder">Buscar: Todos</span>
+            <span class="field-btn-action">Buscar</span>
+          </button>
+          <button type="button" class="field-btn" onclick="openStatusPicker()">
+            <span id="valFilterStatus">Prazo: Mais próximos</span>
+            <span class="field-btn-action">Selecionar</span>
+          </button>
+          <button type="button" class="field-btn" onclick="openUserPicker()">
+            <span id="valFilterUser">Usuário: Todos</span>
+            <span class="field-btn-action">Selecionar</span>
+          </button>
         </div>
 
         <div id="productList" class="product-list"></div>
@@ -683,10 +850,16 @@
         </div>
 
         <form id="catalogProductForm" onsubmit="handleCatalogSave(event)">
+          <input type="hidden" id="catBarcode" required />
+          <input type="hidden" id="catName" required />
+
           <div class="form-group">
             <label>Código de Barras</label>
             <div class="barcode-wrapper">
-              <input type="text" id="catBarcode" required placeholder="Escaneie ou digite o código" />
+              <button type="button" class="field-btn" onclick="openInputPicker('catBarcode', 'Código de Barras (Catálogo)', 'text', 'Escaneie ou digite o código')">
+                <span id="valCatBarcode" class="field-btn-placeholder">Toque para informar o código</span>
+                <span class="field-btn-action">Informar</span>
+              </button>
               <button type="button" class="btn-secondary" onclick="toggleCatalogScanner()">📷 Ler Código</button>
             </div>
             <div id="catalogReader"></div>
@@ -694,7 +867,10 @@
 
           <div class="form-group">
             <label>Nome do Produto</label>
-            <input type="text" id="catName" required placeholder="Ex: Arroz Agulhinha 5kg" />
+            <button type="button" class="field-btn" onclick="openInputPicker('catName', 'Nome no Catálogo', 'text', 'Ex: Arroz Agulhinha 5kg')">
+              <span id="valCatName" class="field-btn-placeholder">Toque para digitar o nome</span>
+              <span class="field-btn-action">Digitar</span>
+            </button>
           </div>
 
           <button type="submit" class="btn-primary">Salvar no Catálogo</button>
@@ -705,6 +881,28 @@
         <h2>Itens no Catálogo</h2>
         <div id="catalogList" class="product-list"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- POPUP DE ENTRADA E SELEÇÃO -->
+  <div id="pickerModalBackdrop" class="picker-backdrop hidden" onclick="closePickerOnBackdrop(event)">
+    <div class="picker-modal" onclick="event.stopPropagation()">
+      <div class="picker-header">
+        <div id="pickerTitle" class="picker-title">Selecionar</div>
+        <button type="button" class="btn-secondary btn-sm" onclick="closePicker()">✕</button>
+      </div>
+
+      <div id="pickerInputArea" class="hidden">
+        <div class="form-group" style="margin-bottom: 0.75rem;">
+          <input id="pickerFieldInput" onkeydown="if(event.key==='Enter'){event.preventDefault();confirmPickerInput();}" />
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn-secondary" style="flex:1;" onclick="clearPickerInput()">Limpar</button>
+          <button type="button" class="btn-primary" style="flex:1;" onclick="confirmPickerInput()">Confirmar</button>
+        </div>
+      </div>
+
+      <div id="pickerOptionsArea" class="picker-options hidden"></div>
     </div>
   </div>
 
@@ -741,7 +939,178 @@
         showApp();
       }
     });
+let activePickerTargetId = null;
 
+    const DISPLAY_MAP = {
+      prodBarcode: { spanId: "valProdBarcode", placeholder: "Toque para informar o código" },
+      prodName: { spanId: "valProdName", placeholder: "Toque para digitar o nome" },
+      prodQty: { spanId: "valProdQty", placeholder: "Toque para definir qtd", suffix: " un." },
+      prodExpiry: { spanId: "valProdExpiry", placeholder: "Toque para escolher data", isDate: true },
+      filterSearch: { spanId: "valFilterSearch", placeholder: "Buscar: Todos", prefix: "Busca: " }
+    };
+
+    function syncFieldButtonDisplay(inputId) {
+      const input = document.getElementById(inputId);
+      const cfg = DISPLAY_MAP[inputId];
+      if (!input || !cfg) return;
+
+      const span = document.getElementById(cfg.spanId);
+      if (!span) return;
+
+      const raw = (input.value || "").trim();
+      if (!raw) {
+        span.textContent = cfg.placeholder;
+        span.classList.add("field-btn-placeholder");
+        return;
+      }
+
+      let formatted = raw;
+      if (cfg.isDate && raw.includes("-")) {
+        formatted = formatDateBR(raw);
+      }
+      if (cfg.prefix) formatted = cfg.prefix + formatted;
+      if (cfg.suffix) formatted = formatted + cfg.suffix;
+
+      span.textContent = formatted;
+      span.classList.remove("field-btn-placeholder");
+    }
+
+    function resetProductFormButtons() {
+      ["prodBarcode", "prodName", "prodQty", "prodExpiry"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+        syncFieldButtonDisplay(id);
+      });
+      const hint = document.getElementById("catalogStatusHint");
+      if (hint) hint.textContent = "";
+    }
+
+    function openPickerShell(title) {
+      document.getElementById("pickerTitle").textContent = title;
+      document.getElementById("pickerModalBackdrop").classList.remove("hidden");
+    }
+
+    function closePicker() {
+      document.getElementById("pickerModalBackdrop").classList.add("hidden");
+      document.getElementById("pickerInputArea").classList.add("hidden");
+      document.getElementById("pickerOptionsArea").classList.add("hidden");
+      activePickerTargetId = null;
+    }
+
+    function closePickerOnBackdrop(e) {
+      if (e.target.id === "pickerModalBackdrop") {
+        closePicker();
+      }
+    }
+
+    function openInputPicker(targetId, title, inputType, placeholder, extraAttrs = {}) {
+      activePickerTargetId = targetId;
+      openPickerShell(title);
+
+      const inputArea = document.getElementById("pickerInputArea");
+      const optionsArea = document.getElementById("pickerOptionsArea");
+      const fieldInput = document.getElementById("pickerFieldInput");
+      const targetInput = document.getElementById(targetId);
+
+      optionsArea.classList.add("hidden");
+      inputArea.classList.remove("hidden");
+
+      fieldInput.type = inputType || "text";
+      fieldInput.placeholder = placeholder || "";
+      fieldInput.value = targetInput ? targetInput.value : "";
+
+      if (extraAttrs.min !== undefined) {
+        fieldInput.min = extraAttrs.min;
+      } else {
+        fieldInput.removeAttribute("min");
+      }
+
+      setTimeout(() => fieldInput.focus(), 50);
+    }
+
+    function clearPickerInput() {
+      const fieldInput = document.getElementById("pickerFieldInput");
+      fieldInput.value = "";
+      fieldInput.focus();
+    }
+
+    function confirmPickerInput() {
+      if (!activePickerTargetId) return;
+      const fieldInput = document.getElementById("pickerFieldInput");
+      const targetInput = document.getElementById(activePickerTargetId);
+      const targetId = activePickerTargetId;
+
+      if (targetInput) {
+        targetInput.value = fieldInput.value.trim();
+      }
+
+      syncFieldButtonDisplay(targetId);
+      closePicker();
+
+      if (targetId === "prodBarcode") {
+        lookupCatalogByBarcode();
+      }
+      if (targetId === "filterSearch") {
+        renderProducts();
+      }
+    }
+
+    function openOptionPicker(title, options, currentValue, onSelect) {
+      openPickerShell(title);
+      const inputArea = document.getElementById("pickerInputArea");
+      const optionsArea = document.getElementById("pickerOptionsArea");
+
+      inputArea.classList.add("hidden");
+      optionsArea.classList.remove("hidden");
+      optionsArea.innerHTML = "";
+
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "picker-option-btn" + (opt.value === currentValue ? " selected" : "");
+        btn.textContent = opt.label;
+        btn.onclick = () => {
+          onSelect(opt);
+          closePicker();
+        };
+        optionsArea.appendChild(btn);
+      });
+    }
+
+    function openStatusPicker() {
+      const current = document.getElementById("filterStatus").value;
+      const options = [
+        { value: "all", label: "Todos os prazos (Mais próximos primeiro)", shortLabel: "Prazo: Mais próximos" },
+        { value: "expired", label: "Apenas Vencidos", shortLabel: "Prazo: Vencidos" },
+        { value: "7days", label: "Vencem em até 7 dias", shortLabel: "Prazo: Até 7 dias" },
+        { value: "30days", label: "Vencem em até 30 dias", shortLabel: "Prazo: Até 30 dias" }
+      ];
+
+      openOptionPicker("Filtrar por Prazo", options, current, (chosen) => {
+        document.getElementById("filterStatus").value = chosen.value;
+        document.getElementById("valFilterStatus").textContent = chosen.shortLabel;
+        renderProducts();
+      });
+    }
+
+    function openUserPicker() {
+      const current = document.getElementById("filterUser").value;
+      const users = [...new Set(dbData.products.map(p => p.createdBy))];
+      const options = [
+        { value: "all", label: "Todos os usuários", shortLabel: "Usuário: Todos" },
+        ...users.map(u => ({
+          value: u,
+          label: `Criado por: ${u}`,
+          shortLabel: `Usuário: ${u}`
+        }))
+      ];
+
+      openOptionPicker("Filtrar por Usuário", options, current, (chosen) => {
+        document.getElementById("filterUser").value = chosen.value;
+        document.getElementById("valFilterUser").textContent = chosen.shortLabel;
+        renderProducts();
+      });
+    }
     function toggleShortcutMenu(e) {
       e.stopPropagation();
       document.getElementById("shortcutDropdown").classList.toggle("hidden");
@@ -770,6 +1139,7 @@
       if (screen === "users") renderUsersScreen();
       if (screen === "catalog") renderCatalogScreen();
       if (screen === "registerProduct") renderProducts();
+toggleExpiryControl(false);
     }
 
     function getSavedGitHubToken() {
@@ -1280,6 +1650,7 @@
         await saveDatabaseToGitHub(`Add produto: ${name} (Val: ${expiryDate}) por ${currentUser.email}`);
 
         document.getElementById("productForm").reset();
+        toggleExpiryControl(false);
         document.getElementById("catalogStatusHint").textContent = "";
         populateUserFilter();
         renderProducts();
@@ -1408,6 +1779,24 @@
           </div>
         `;
       }).join("");
+    }
+function toggleExpiryControl(forceState = null) {
+      const card = document.getElementById("expiryControlCard");
+      const btn = document.getElementById("toggleExpiryControlBtn");
+      if (!card || !btn) return;
+
+      const shouldOpen = typeof forceState === "boolean"
+        ? forceState
+        : card.classList.contains("hidden");
+
+      card.classList.toggle("hidden", !shouldOpen);
+      btn.classList.toggle("hidden", shouldOpen);
+
+      if (!shouldOpen) {
+        stopScanner();
+      } else {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
     }
 
     // ==========================================
